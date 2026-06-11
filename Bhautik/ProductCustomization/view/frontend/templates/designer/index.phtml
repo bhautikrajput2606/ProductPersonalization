@@ -1,0 +1,296 @@
+<?php
+/**
+ * @var \Bhautik\ProductCustomization\Block\Designer\Index $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$product = $block->getProduct();
+if (!$product) {
+    echo '<p>' . $escaper->escapeHtml(__('Product not found.')) . '</p>';
+    return;
+}
+$configJson = $block->getDesignerConfigJson();
+$productImageUrl = $block->getProductImageUrl();
+?>
+<div id="bhautik-designer-app" class="bhautik-designer" data-config="<?= $escaper->escapeHtmlAttr($configJson) ?>">
+    <input type="hidden" name="form_key" id="bhautik-form-key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+
+    <header class="bhautik-header" data-intro-step="header">
+        <div class="bhautik-header-left">
+            <a href="<?= $escaper->escapeUrl($block->getUrl('')) ?>" class="bhautik-brand"><?= $escaper->escapeHtml($block->getBrandName()) ?></a>
+            <button type="button" class="bhautik-icon-btn" id="bhautik-undo" title="<?= $escaper->escapeHtmlAttr(__('Undo')) ?>"><span class="bhautik-icon">↶</span></button>
+            <button type="button" class="bhautik-icon-btn" id="bhautik-redo" title="<?= $escaper->escapeHtmlAttr(__('Redo')) ?>"><span class="bhautik-icon">↷</span></button>
+            <button type="button" class="bhautik-icon-btn" id="bhautik-help" title="<?= $escaper->escapeHtmlAttr(__('Help')) ?>">?</button>
+        </div>
+        <div class="bhautik-header-right">
+            <button type="button" class="bhautik-header-btn" id="bhautik-save"><?= $escaper->escapeHtml(__('Save')) ?></button>
+            <button type="button" class="bhautik-header-btn" id="bhautik-share"><?= $escaper->escapeHtml(__('Share')) ?></button>
+            <span class="bhautik-guest"><?= $escaper->escapeHtml(__('Guest')) ?></span>
+            <button type="button" class="bhautik-cart-btn" id="bhautik-open-cart-review">
+                <span class="bhautik-cart-price" id="bhautik-header-price"><?= $escaper->escapeHtml($block->getFormattedPrice()) ?></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="bhautik-workspace">
+        <nav class="bhautik-tool-nav" data-intro-step="tool-nav">
+            <button type="button" class="bhautik-tool-nav-item active" data-panel="info"><span class="bhautik-tool-icon">i</span><span class="bhautik-tool-label"><?= $escaper->escapeHtml(__('Info')) ?></span></button>
+            <button type="button" class="bhautik-tool-nav-item" data-panel="text"><span class="bhautik-tool-icon">Aa</span><span class="bhautik-tool-label"><?= $escaper->escapeHtml(__('Text')) ?></span></button>
+            <button type="button" class="bhautik-tool-nav-item" data-panel="art"><span class="bhautik-tool-icon">✎</span><span class="bhautik-tool-label"><?= $escaper->escapeHtml(__('Art')) ?></span></button>
+            <button type="button" class="bhautik-tool-nav-item" data-panel="photos"><span class="bhautik-tool-icon">🖼</span><span class="bhautik-tool-label"><?= $escaper->escapeHtml(__('Photos')) ?></span></button>
+            <button type="button" class="bhautik-tool-nav-item" data-panel="codes"><span class="bhautik-tool-icon">▣</span><span class="bhautik-tool-label"><?= $escaper->escapeHtml(__('Codes')) ?></span></button>
+            <button type="button" class="bhautik-tool-nav-item" data-panel="background"><span class="bhautik-tool-icon">▦</span><span class="bhautik-tool-label"><?= $escaper->escapeHtml(__('Background')) ?></span></button>
+        </nav>
+
+        <aside class="bhautik-options-panel" data-intro-step="options-panel">
+            <div class="bhautik-panel active" id="panel-info">
+                <h3 class="bhautik-product-title"><?= $escaper->escapeHtml($product->getName()) ?></h3>
+                <p class="bhautik-product-size"><?= $escaper->escapeHtml(__('Product Size')) ?> <span id="bhautik-display-size">6 x 4 in</span></p>
+                <p class="bhautik-product-sku"><strong><?= $escaper->escapeHtml(__('SKU')) ?>:</strong> <?= $escaper->escapeHtml($product->getSku()) ?></p>
+                <div class="bhautik-other-options">
+                    <h4><?= $escaper->escapeHtml(__('Other Options')) ?></h4>
+                    <div id="bhautik-product-options"></div>
+                    <div class="bhautik-field">
+                        <label for="bhautik-qty"><?= $escaper->escapeHtml(__('Quantity')) ?></label>
+                        <input type="number" id="bhautik-qty" name="qty" value="1" min="1" class="bhautik-input"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bhautik-panel" id="panel-text">
+                <div class="bhautik-tabs" data-tab-group="text">
+                    <button type="button" class="bhautik-tab active" data-tab-target="text-tab-text"><?= $escaper->escapeHtml(__('Text')) ?></button>
+                    <button type="button" class="bhautik-tab" data-tab-target="text-tab-textart"><?= $escaper->escapeHtml(__('Text Art')) ?></button>
+                    <button type="button" class="bhautik-tab" data-tab-target="text-tab-combinations"><?= $escaper->escapeHtml(__('Combinations')) ?></button>
+                </div>
+                <div class="bhautik-tab-pane active" id="text-tab-text">
+                    <div class="bhautik-text-presets">
+                        <button type="button" class="bhautik-preset-btn" data-preset="heading"><?= $escaper->escapeHtml(__('Heading')) ?></button>
+                        <button type="button" class="bhautik-preset-btn" data-preset="subheading"><?= $escaper->escapeHtml(__('Sub Heading')) ?></button>
+                        <button type="button" class="bhautik-preset-btn" data-preset="body"><?= $escaper->escapeHtml(__('Body Text')) ?></button>
+                        <button type="button" class="bhautik-preset-btn" data-preset="paragraph"><?= $escaper->escapeHtml(__('Paragraph')) ?></button>
+                        <button type="button" class="bhautik-preset-btn" data-preset="curve"><?= $escaper->escapeHtml(__('Curve')) ?></button>
+                    </div>
+                    <div class="bhautik-field">
+                        <label for="bhautik-text-edit"><?= $escaper->escapeHtml(__('Edit Text')) ?></label>
+                        <textarea id="bhautik-text-edit" class="bhautik-textarea" rows="4" placeholder="<?= $escaper->escapeHtmlAttr(__('Enter text...')) ?>"></textarea>
+                    </div>
+                    <div class="bhautik-field">
+                        <label for="bhautik-font-size"><?= $escaper->escapeHtml(__('Font Size')) ?></label>
+                        <input type="range" id="bhautik-font-size" min="10" max="72" value="24" class="bhautik-range"/>
+                    </div>
+                    <div class="bhautik-field">
+                        <label for="bhautik-text-color"><?= $escaper->escapeHtml(__('Text Color')) ?></label>
+                        <input type="color" id="bhautik-text-color" value="#000000" class="bhautik-color-input"/>
+                    </div>
+                    <button type="button" class="bhautik-btn" id="bhautik-add-text"><?= $escaper->escapeHtml(__('Add Text to Canvas')) ?></button>
+                </div>
+                <div class="bhautik-tab-pane" id="text-tab-textart">
+                    <p class="bhautik-hint"><?= $escaper->escapeHtml(__('Click a style to add styled text art to your design.')) ?></p>
+                    <div class="bhautik-textart-grid" id="bhautik-textart-grid"></div>
+                </div>
+                <div class="bhautik-tab-pane" id="text-tab-combinations">
+                    <input type="search" class="bhautik-input" id="bhautik-combo-search" placeholder="<?= $escaper->escapeHtmlAttr(__('Search combinations...')) ?>"/>
+                    <div class="bhautik-combo-grid" id="bhautik-combo-grid"></div>
+                </div>
+            </div>
+
+            <div class="bhautik-panel" id="panel-art">
+                <div class="bhautik-art-tools">
+                    <button type="button" class="bhautik-art-tool" data-shape="pencil" title="Pencil">✏</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="line" title="Line">╱</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="rect" title="Rectangle">▭</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="rect-fill" title="Filled Rectangle">▬</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="circle" title="Circle">○</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="circle-fill" title="Filled Circle">●</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="triangle" title="Triangle">△</button>
+                    <button type="button" class="bhautik-art-tool" data-shape="star" title="Star">★</button>
+                </div>
+                <input type="search" class="bhautik-input" id="bhautik-clipart-search" placeholder="<?= $escaper->escapeHtmlAttr(__('Search clipart...')) ?>"/>
+                <div class="bhautik-clipart-grid" id="bhautik-clipart-grid"></div>
+            </div>
+
+            <div class="bhautik-panel" id="panel-photos">
+                <div class="bhautik-tabs" data-tab-group="photos">
+                    <button type="button" class="bhautik-tab active" data-tab-target="photos-tab-upload"><?= $escaper->escapeHtml(__('Upload')) ?></button>
+                    <button type="button" class="bhautik-tab" data-tab-target="photos-tab-gallery"><?= $escaper->escapeHtml(__('Gallery')) ?></button>
+                    <button type="button" class="bhautik-tab" data-tab-target="photos-tab-myimages"><?= $escaper->escapeHtml(__('My Images')) ?></button>
+                </div>
+                <div class="bhautik-tab-pane active" id="photos-tab-upload">
+                    <label class="bhautik-upload-zone" for="bhautik-photo-upload" id="bhautik-upload-label">
+                        <p><?= $escaper->escapeHtml(__('Drag & drop or click to upload')) ?></p>
+                        <p class="bhautik-upload-types">.jpg, .jpeg, .png, .ai, .eps, .pdf</p>
+                    </label>
+                    <input type="file" id="bhautik-photo-upload" accept="image/jpeg,image/png,image/gif,image/webp" class="bhautik-file-input"/>
+                    <label class="bhautik-checkbox" id="bhautik-rights-label">
+                        <input type="checkbox" id="bhautik-image-rights"/>
+                        <?= $escaper->escapeHtml(__('I have rights to use my images')) ?>
+                    </label>
+                </div>
+                <div class="bhautik-tab-pane" id="photos-tab-gallery">
+                    <div class="bhautik-gallery-grid" id="bhautik-gallery-grid"></div>
+                </div>
+                <div class="bhautik-tab-pane" id="photos-tab-myimages">
+                    <div class="bhautik-gallery-grid" id="bhautik-myimages-grid"></div>
+                    <p class="bhautik-empty-msg hidden" id="bhautik-myimages-empty"><?= $escaper->escapeHtml(__('No uploaded images yet. Use Upload tab first.')) ?></p>
+                </div>
+            </div>
+
+            <div class="bhautik-panel" id="panel-codes">
+                <h4><?= $escaper->escapeHtml(__('QR Code Generator')) ?></h4>
+                <div class="bhautik-qr-types" id="bhautik-qr-types">
+                    <button type="button" class="bhautik-qr-type active" data-type="url"><?= $escaper->escapeHtml(__('Website URL')) ?></button>
+                    <button type="button" class="bhautik-qr-type" data-type="text"><?= $escaper->escapeHtml(__('Plain Text')) ?></button>
+                    <button type="button" class="bhautik-qr-type" data-type="email"><?= $escaper->escapeHtml(__('Email')) ?></button>
+                    <button type="button" class="bhautik-qr-type" data-type="phone"><?= $escaper->escapeHtml(__('Telephone')) ?></button>
+                </div>
+                <div class="bhautik-field">
+                    <label for="bhautik-qr-value" id="bhautik-qr-label"><?= $escaper->escapeHtml(__('URL')) ?></label>
+                    <input type="text" id="bhautik-qr-value" class="bhautik-input" placeholder="https://www.example.com"/>
+                </div>
+                <button type="button" class="bhautik-btn" id="bhautik-generate-qr"><?= $escaper->escapeHtml(__('Generate Code')) ?></button>
+            </div>
+
+            <div class="bhautik-panel" id="panel-background">
+                <div class="bhautik-tabs" data-tab-group="background">
+                    <button type="button" class="bhautik-tab" data-tab-target="bg-tab-image"><?= $escaper->escapeHtml(__('Image')) ?></button>
+                    <button type="button" class="bhautik-tab active" data-tab-target="bg-tab-color"><?= $escaper->escapeHtml(__('Color')) ?></button>
+                </div>
+                <div class="bhautik-tab-pane" id="bg-tab-image">
+                    <div class="bhautik-bg-library" id="bhautik-bg-library"></div>
+                </div>
+                <div class="bhautik-tab-pane active" id="bg-tab-color">
+                    <div class="bhautik-color-picker-wrap">
+                        <input type="color" id="bhautik-bg-color" value="#7B2D8E" class="bhautik-color-input"/>
+                        <input type="text" id="bhautik-bg-hex" class="bhautik-input" value="#7B2D8E"/>
+                    </div>
+                    <div class="bhautik-rgb-cmyk">
+                        <div class="bhautik-field-row"><label>R</label><input type="number" id="bhautik-r" min="0" max="255" value="123"/></div>
+                        <div class="bhautik-field-row"><label>G</label><input type="number" id="bhautik-g" min="0" max="255" value="45"/></div>
+                        <div class="bhautik-field-row"><label>B</label><input type="number" id="bhautik-b" min="0" max="255" value="142"/></div>
+                    </div>
+                    <button type="button" class="bhautik-btn" id="bhautik-apply-bg"><?= $escaper->escapeHtml(__('Apply Background')) ?></button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="bhautik-canvas-area" data-intro-step="canvas">
+            <div class="bhautik-canvas-toolbar">
+                <button type="button" class="bhautik-canvas-tool" id="bhautik-paste"><?= $escaper->escapeHtml(__('Paste')) ?></button>
+                <button type="button" class="bhautik-canvas-tool" id="bhautik-remove-bg"><?= $escaper->escapeHtml(__('Remove BG')) ?></button>
+            </div>
+            <div class="bhautik-canvas-wrapper">
+                <canvas id="bhautik-design-canvas"></canvas>
+                <div class="bhautik-canvas-guides">
+                    <span class="bhautik-guide-safe"><?= $escaper->escapeHtml(__('Safe')) ?></span>
+                    <span class="bhautik-guide-cut"><?= $escaper->escapeHtml(__('Cut')) ?></span>
+                </div>
+            </div>
+            <div class="bhautik-canvas-footer">
+                <div class="bhautik-zoom">
+                    <button type="button" id="bhautik-zoom-out">−</button>
+                    <span id="bhautik-zoom-level">100%</span>
+                    <button type="button" id="bhautik-zoom-in">+</button>
+                </div>
+                <span class="bhautik-canvas-size"><?= $escaper->escapeHtml(__('Product Size')) ?> <span id="bhautik-canvas-size-label">6 x 4 in</span></span>
+            </div>
+        </main>
+
+        <aside class="bhautik-utility-nav" data-intro-step="utility-nav">
+            <button type="button" class="bhautik-utility-item" data-utility="settings"><span>⚙</span><span><?= $escaper->escapeHtml(__('Settings')) ?></span></button>
+            <button type="button" class="bhautik-utility-item" data-utility="preview"><span>👁</span><span><?= $escaper->escapeHtml(__('Preview')) ?></span></button>
+            <button type="button" class="bhautik-utility-item active" data-utility="layers"><span>☰</span><span><?= $escaper->escapeHtml(__('Layers')) ?></span></button>
+        </aside>
+
+        <aside class="bhautik-utility-panel" data-intro-step="utility-panel">
+            <div class="bhautik-utility-content" id="utility-settings">
+                <h4><?= $escaper->escapeHtml(__('Settings')) ?></h4>
+                <label class="bhautik-toggle"><input type="checkbox" id="bhautik-show-grid"/> <?= $escaper->escapeHtml(__('Grid')) ?></label>
+                <label class="bhautik-toggle"><input type="checkbox" id="bhautik-show-ruler"/> <?= $escaper->escapeHtml(__('Ruler')) ?></label>
+                <label class="bhautik-toggle"><input type="checkbox" id="bhautik-show-bleed" checked/> <?= $escaper->escapeHtml(__('Bleed')) ?></label>
+                <label class="bhautik-toggle"><input type="checkbox" id="bhautik-show-cut" checked/> <?= $escaper->escapeHtml(__('Cut')) ?></label>
+                <label class="bhautik-toggle"><input type="checkbox" id="bhautik-show-safe" checked/> <?= $escaper->escapeHtml(__('Safe')) ?></label>
+                <button type="button" class="bhautik-btn-link" id="bhautik-delete-all"><?= $escaper->escapeHtml(__('Delete All')) ?></button>
+                <button type="button" class="bhautik-btn-link" id="bhautik-reset-design"><?= $escaper->escapeHtml(__('Reset Design')) ?></button>
+            </div>
+            <div class="bhautik-utility-content hidden" id="utility-preview">
+                <h4><?= $escaper->escapeHtml(__('Preview')) ?></h4>
+                <div class="bhautik-preview-wrap" id="bhautik-preview-wrap">
+                    <div class="bhautik-preview-2d" id="bhautik-preview-2d">
+                        <canvas id="bhautik-preview-canvas"></canvas>
+                    </div>
+                    <div class="bhautik-preview-3d hidden" id="bhautik-preview-3d">
+                        <div id="bhautik-3d-designo" class="bhautik-3d-designo hidden">
+                            <iframe id="bhautik-designo-iframe" title="<?= $escaper->escapeHtmlAttr(__('3D Product Preview')) ?>" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div id="bhautik-3d-viewport" class="bhautik-3d-viewport"></div>
+                        <div class="bhautik-3d-toolbar" id="bhautik-3d-toolbar">
+                            <button type="button" class="bhautik-3d-tool" id="bhautik-3d-zoom-out" title="<?= $escaper->escapeHtmlAttr(__('Zoom out')) ?>">−</button>
+                            <button type="button" class="bhautik-3d-tool bhautik-3d-rotate-toggle active" id="bhautik-3d-rotate-toggle" title="<?= $escaper->escapeHtmlAttr(__('Pause rotation')) ?>">
+                                <span class="bhautik-3d-icon-pause">⏸</span>
+                                <span class="bhautik-3d-icon-play hidden">▶</span>
+                            </button>
+                            <button type="button" class="bhautik-3d-tool" id="bhautik-3d-zoom-in" title="<?= $escaper->escapeHtmlAttr(__('Zoom in')) ?>">+</button>
+                            <span class="bhautik-3d-hint"><?= $escaper->escapeHtml(__('Drag to rotate')) ?></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bhautik-preview-toggle">
+                    <button type="button" class="bhautik-preview-tab active" data-preview-mode="2d">2D</button>
+                    <button type="button" class="bhautik-preview-tab" data-preview-mode="3d">3D</button>
+                </div>
+            </div>
+            <div class="bhautik-utility-content active" id="utility-layers">
+                <h4><?= $escaper->escapeHtml(__('Layers')) ?></h4>
+                <ul class="bhautik-layers-list" id="bhautik-layers-list"></ul>
+            </div>
+        </aside>
+    </div>
+
+    <div class="bhautik-modal hidden" id="bhautik-cart-review-modal">
+        <div class="bhautik-modal-content bhautik-modal-lg">
+            <div class="bhautik-modal-header">
+                <h3><?= $escaper->escapeHtml(__('Cart Review')) ?></h3>
+                <button type="button" class="bhautik-modal-close" id="bhautik-close-cart-review">×</button>
+            </div>
+            <div class="bhautik-modal-body">
+                <div class="bhautik-review-preview hidden" id="bhautik-review-preview-wrap">
+                    <img src="" alt="<?= $escaper->escapeHtmlAttr(__('Design Preview')) ?>" id="bhautik-review-preview-img"/>
+                </div>
+                <table class="bhautik-review-table">
+                    <tbody id="bhautik-review-options"></tbody>
+                </table>
+                <label class="bhautik-checkbox bhautik-review-confirm">
+                    <input type="checkbox" id="bhautik-review-checkbox"/>
+                    <?= $escaper->escapeHtml(__('I have reviewed and confirm artwork details with price.')) ?>
+                </label>
+            </div>
+            <div class="bhautik-modal-footer">
+                <span class="bhautik-review-total"><?= $escaper->escapeHtml(__('Total Price')) ?>: <strong id="bhautik-review-total"><?= $escaper->escapeHtml($block->getFormattedPrice()) ?></strong></span>
+                <button type="button" class="bhautik-btn-link" id="bhautik-review-artwork"><?= $escaper->escapeHtml(__('Review Artwork')) ?></button>
+                <button type="button" class="bhautik-btn bhautik-btn-proceed" id="bhautik-proceed-cart" disabled><?= $escaper->escapeHtml(__('Proceed')) ?></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bhautik-modal hidden" id="bhautik-share-modal">
+        <div class="bhautik-modal-content">
+            <div class="bhautik-modal-header">
+                <h3><?= $escaper->escapeHtml(__('Share Design')) ?></h3>
+                <button type="button" class="bhautik-modal-close" id="bhautik-close-share">×</button>
+            </div>
+            <div class="bhautik-modal-body">
+                <p><?= $escaper->escapeHtml(__('Copy this link to share your design:')) ?></p>
+                <input type="text" class="bhautik-input" id="bhautik-share-url" readonly/>
+                <button type="button" class="bhautik-btn" id="bhautik-copy-share"><?= $escaper->escapeHtml(__('Copy Link')) ?></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-magento-init">
+{
+    "#bhautik-designer-app": {
+        "bhautikDesignerApp": {}
+    }
+}
+</script>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <bhautik_productcustomization>
+            <general>
+                <enabled>1</enabled>
+                <brand_name>PRINTSHOP</brand_name>
+                <personalize_button_label>Personalize</personalize_button_label>
+                <personalize_button_description>Personalize your designs</personalize_button_description>
+                <addtocart_button_label>Add to Cart</addtocart_button_label>
+                <addtocart_button_description>Add product direct to cart without customization.</addtocart_button_description>
+                <enable_intro_tour>1</enable_intro_tour>
+            </general>
+        </bhautik_productcustomization>
+    </default>
+</config>

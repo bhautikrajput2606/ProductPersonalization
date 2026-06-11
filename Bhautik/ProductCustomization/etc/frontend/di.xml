@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Block\Cart\Item\Renderer">
+        <plugin name="bhautik_custom_cart_image"
+                type="Bhautik\ProductCustomization\Plugin\Cart\Image"
+                sortOrder="20"/>
+    </type>
+    <type name="Magento\Checkout\CustomerData\AbstractItem">
+        <plugin name="bhautik_custom_minicart_image"
+                type="Bhautik\ProductCustomization\Plugin\Minicart\Image"
+                sortOrder="20"/>
+    </type>
+    <type name="Magento\Checkout\Model\Cart\ImageProvider">
+        <plugin name="bhautik_checkout_image_provider"
+                type="Bhautik\ProductCustomization\Plugin\Checkout\ImageProviderPlugin"
+                sortOrder="20"/>
+    </type>
+    <type name="Magento\Checkout\Model\DefaultConfigProvider">
+        <plugin name="bhautik_checkout_config_provider"
+                type="Bhautik\ProductCustomization\Plugin\Checkout\DefaultConfigProviderPlugin"
+                sortOrder="20"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Item">
+        <plugin name="bhautik_quote_item_separate"
+                type="Bhautik\ProductCustomization\Plugin\Quote\Item"
+                sortOrder="20"/>
+    </type>
+</config>

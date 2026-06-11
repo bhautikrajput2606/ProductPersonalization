@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Bhautik_ProductCustomization::css/product-buttons.css"/>
+    </head>
+    <body>
+        <referenceBlock name="product.info.addtocart">
+            <block class="Bhautik\ProductCustomization\Block\Product\CustomizeButtons"
+                   name="bhautik.product.customize.buttons"
+                   template="Bhautik_ProductCustomization::product/view/customize-buttons.phtml"
+                   before="-"/>
+        </referenceBlock>
+        <referenceBlock name="product.info.addtocart.additional">
+            <block class="Bhautik\ProductCustomization\Block\Product\CustomizeButtons"
+                   name="bhautik.product.customize.buttons.additional"
+                   template="Bhautik_ProductCustomization::product/view/customize-buttons.phtml"
+                   before="-"/>
+        </referenceBlock>
+    </body>
+</page>

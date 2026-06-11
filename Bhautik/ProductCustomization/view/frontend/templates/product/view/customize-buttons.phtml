@@ -1,0 +1,49 @@
+<?php
+/**
+ * @var \Bhautik\ProductCustomization\Block\Product\CustomizeButtons $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php if ($block->isModuleEnabled()): ?>
+<div class="bhautik-customize-actions" id="bhautik-customize-actions">
+    <div class="bhautik-action-card bhautik-addtocart-card">
+        <div class="bhautik-action-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+        </div>
+        <div class="bhautik-action-content">
+            <button type="submit"
+                    title="<?= $escaper->escapeHtmlAttr($block->getAddToCartLabel()) ?>"
+                    class="action primary tocart bhautik-btn-primary"
+                    id="product-addtocart-button">
+                <span><?= $escaper->escapeHtml($block->getAddToCartLabel()) ?></span>
+            </button>
+            <p class="bhautik-action-desc"><?= $escaper->escapeHtml($block->getAddToCartDescription()) ?></p>
+        </div>
+    </div>
+
+    <div class="bhautik-action-card bhautik-personalize-card">
+        <div class="bhautik-action-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+        </div>
+        <div class="bhautik-action-content">
+            <a href="<?= $escaper->escapeUrl($block->getPersonalizeUrl()) ?>"
+               class="action primary bhautik-btn-primary bhautik-personalize-link"
+               id="bhautik-personalize-button"
+               title="<?= $escaper->escapeHtmlAttr($block->getPersonalizeLabel()) ?>">
+                <span><?= $escaper->escapeHtml($block->getPersonalizeLabel()) ?></span>
+            </a>
+            <p class="bhautik-action-desc"><?= $escaper->escapeHtml($block->getPersonalizeDescription()) ?></p>
+        </div>
+    </div>
+</div>
+<style>
+    .product-info-main .box-tocart .fieldset .actions .action.tocart:not(.bhautik-btn-primary),
+    .product-add-form > .box-tocart > .fieldset > .actions > .action.tocart:not(.bhautik-btn-primary) {
+        display: none !important;
+    }
+</style>
+<?php endif; ?>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page layout="1column" cacheable="false" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Bhautik_ProductCustomization::css/introjs.min.css"/>
+        <css src="Bhautik_ProductCustomization::css/designer.css"/>
+    </head>
+    <body>
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="content">
+            <block class="Bhautik\ProductCustomization\Block\Designer\Index"
+                   name="bhautik.designer.index"
+                   template="Bhautik_ProductCustomization::designer/index.phtml"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>
